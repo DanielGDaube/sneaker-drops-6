@@ -23,8 +23,8 @@ public class SneakerController {
     }
 
     @GetMapping
-    public List<Sneaker> getAll(){
-        return sneakerService.getAll();
+    public List<Sneaker> getAll(String brand){
+        return sneakerService.search(brand);
     }
 
     @GetMapping("/{id}")

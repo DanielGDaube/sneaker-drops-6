@@ -24,6 +24,10 @@ public class SneakerService {
         return sneakerRepository.findById(id).orElse(null);
     }
 
+    public List<Sneaker> search(String brand){
+        return (brand == null) ? sneakerRepository.findAll() : sneakerRepository.findByBrand(brand);
+    }
+
     public Sneaker create(Sneaker sneaker) {
         sneaker.setSneakerId(0);
         return sneakerRepository.save(sneaker);
